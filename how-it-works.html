@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" class="how">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How it works | LUQOM Group Fin AI Agent demo</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html.how { --ink: #1b2428; --muted: #5d6a70; --line: #e2e6e8; --soft: #f4f6f7; --accent: #c2410c; --font: Inter, "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; --font-head: var(--font);
+  --read: #1d5fd1; --write: #b45309; --hand: #15803d; }
+.how .top { background: #15171a; color: #fff; }
+.how .top .wrap { padding-top: 34px; padding-bottom: 38px; }
+.how .back { display: inline-block; color: #ff8a4c; text-decoration: none; font-size: 13.5px; font-weight: 600; margin-bottom: 18px; }
+.how .back:hover { text-decoration: underline; }
+.how h1 { font-size: 36px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 10px; }
+.how .top p { margin: 0; color: #c5cdd1; font-size: 16.5px; max-width: 70ch; }
+.how .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.how .jump a { font-size: 12.5px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 5px 13px; }
+.how .jump a:hover { border-color: #ff8a4c; color: #ff8a4c; }
+.how section { margin-top: 46px; scroll-margin-top: 16px; }
+.how h2 { font-size: 23px; letter-spacing: -.01em; margin: 0 0 6px; }
+.how .sub { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; max-width: 82ch; }
+.how .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+.step { border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 15px; background: #fff; position: relative; }
+.step:before { counter-increment: step; content: counter(step); display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #15171a; color: #ff8a4c; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.step b { display: block; font-size: 15px; margin-bottom: 4px; }
+.step span { font-size: 13px; color: var(--muted); line-height: 1.45; display: block; }
+
+.map { display: grid; grid-template-columns: minmax(170px, .8fr) 64px minmax(230px, 1fr) 118px minmax(280px, 1.35fr); gap: 12px 0; align-items: stretch; border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; background: var(--soft); }
+.map .col-title { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 2px; }
+.box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px 12px; font-size: 13px; line-height: 1.42; color: var(--muted); }
+.box b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 1px; }
+.box.dashed { border-style: dashed; background: transparent; }
+.box .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: 0 6px; margin: 0 4px 0 0; vertical-align: 1px; }
+.tag.r { color: var(--read); background: #e7effc; }
+.tag.w { color: var(--write); background: #fdefd8; }
+.tag.h { color: var(--hand); background: #e2f4e8; }
+.fin { grid-column: 3; grid-row: 2 / span 5; background: #15171a; color: #dfe5e8; border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 9px; }
+.fin h3 { margin: 0 0 4px; font-size: 17px; color: #fff; display: flex; align-items: center; gap: 9px; }
+.fin h3:before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ff5600; box-shadow: 0 0 0 4px rgba(255,86,0,.25); }
+.fin .row { background: rgba(255,255,255,.07); border-radius: 8px; padding: 8px 11px; font-size: 13px; line-height: 1.4; }
+.fin .row b { color: #fff; display: block; font-size: 13.5px; }
+.fin .cfg { margin-top: auto; padding-top: 8px; font-size: 12px; color: #9fb0b7; border-top: 1px solid rgba(255,255,255,.12); }
+.arrow { position: relative; align-self: center; height: 2px; background: currentColor; margin: 0 9px; }
+.arrow:after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; }
+.arrow.both:before { content: ""; position: absolute; left: -2px; top: -4px; border: 5px solid transparent; border-right: 7px solid currentColor; border-left: 0; }
+.arrow span { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.arrow.r { color: var(--read); } .arrow.w { color: var(--write); } .arrow.h { color: var(--hand); } .arrow.n { color: #7b888e; }
+.arrow.dash { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px); }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 2px; vertical-align: middle; margin-right: 7px; }
+
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+table.t th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 11px 16px; background: var(--soft); border-bottom: 1px solid var(--line); }
+table.t td { padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
+table.t tr:first-child td { border-top: 0; }
+table.t td b { color: var(--ink); }
+table.t code, .trace code { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border-radius: 4px; padding: 1px 5px; color: #2b3a40; overflow-wrap: anywhere; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 18px; background: #fff; }
+.card h3 { margin: 0 0 4px; font-size: 16px; }
+.card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+.trace { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.trace li { position: relative; padding: 0 0 13px 34px; font-size: 13.5px; line-height: 1.45; }
+.trace li:before { counter-increment: t; content: counter(t); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); border: 1px solid var(--line); font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.trace li:after { content: ""; position: absolute; left: 11px; top: 24px; bottom: 2px; width: 1px; background: var(--line); }
+.trace li:last-child { padding-bottom: 0; } .trace li:last-child:after { display: none; }
+.trace .who { font-weight: 700; color: var(--ink); }
+.trace .who.r { color: var(--read); } .trace .who.w { color: var(--write); } .trace .who.h { color: var(--hand); }
+.trace small { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 26px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+.checks li { padding-left: 24px; position: relative; line-height: 1.45; }
+.checks li:before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--hand); font-weight: 700; }
+.note { border-left: 3px solid #ff5600; background: #fff3ea; border-radius: 0 10px 10px 0; padding: 13px 16px; font-size: 13.5px; line-height: 1.5; color: #45301f; }
+.note b { color: #1f140b; }
+.how .foot .wrap { padding-bottom: 96px; }
+@media (max-width: 1320px) { body.lq-guide-open .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } body.lq-guide-open .two { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two, .checks { grid-template-columns: 1fr; } }
+</style>
+<script src="demo.config.js"></script>
+<script src="persona_jwt.js" onerror="void 0"></script>
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="back" id="back" href="index.html">← Back to the shop</a>
+  <h1>How Fin works with LUQOM's systems</h1>
+  <p>One AI agent for Lampandlight, Lampenwelt and Lampemesteren. It checks who it is talking to, reads order data from the system that holds it for that brand, carries out simple actions, and hands over to your team inside Salesforce.</p>
+  <div class="jump"><a href="#flow">Conversation flow</a><a href="#map">System map</a><a href="#retrieval">Data retrieval</a><a href="#writeback">Write-back</a><a href="#identity">Identity check</a><a href="#connectors">Connectors</a><a href="#guardrails">Guardrails</a><a href="#testing">Testing</a><a href="#demo">What is real in this demo</a></div>
+</div></div>
+
+<main class="wrap">
+
+<section id="flow">
+  <p class="eyebrow">Conversation flow</p>
+  <h2>One conversation, five steps</h2>
+  <p class="sub">Every use case in the briefing follows the same path. The steps are written as procedures in plain language, so your team can read and change them without code.</p>
+  <div class="steps">
+    <div class="step"><b>Understand</b><span>Fin reads the message, recognises the intent and the language, and picks the matching procedure. Typos and informal wording do not matter.</span></div>
+    <div class="step"><b>Identify</b><span>Before any order data is shown, Salesforce confirms that the order and the customer's details belong together.</span></div>
+    <div class="step"><b>Retrieve</b><span>Fin reads the order from the system that holds it for that brand, and only calls what the question needs.</span></div>
+    <div class="step"><b>Act</b><span>Where the procedure allows it, Fin triggers an action in the back end, such as sending an invoice PDF.</span></div>
+    <div class="step"><b>Hand over</b><span>When a person is needed, the conversation goes to Salesforce as a case or a live chat, with a summary.</span></div>
+  </div>
+</section>
+
+<section id="map">
+  <p class="eyebrow">System map</p>
+  <h2>Where the data comes from and where it goes</h2>
+  <p class="sub">Fin talks to each system through a data connector: one HTTPS call with defined inputs and a defined response. There is no data copy and no nightly sync; every answer is read live.</p>
+  <div class="map">
+    <div class="col-title" style="grid-column:1">Customer</div>
+    <div class="col-title" style="grid-column:3">AI agent</div>
+    <div class="col-title" style="grid-column:5">LUQOM systems</div>
+
+    <div class="box" style="grid-column:1;grid-row:2 / span 2;align-self:center"><b>Web chat</b>Fin Messenger on lampandlight.co.uk, lampenwelt.de and lampemesteren.com. Visitors and logged-in customers.</div>
+    <div class="arrow both n" style="grid-column:2;grid-row:2 / span 2"></div>
+    <div class="box dashed" style="grid-column:1;grid-row:4 / span 2;align-self:center"><b>E-mail and web form</b>Arrive as Salesforce cases. Fin can answer them with the same procedures; not switched on in this demo.</div>
+    <div class="arrow both n dash" style="grid-column:2;grid-row:4 / span 2"></div>
+
+    <div class="fin">
+      <h3>Fin AI Agent</h3>
+      <div class="row"><b>Procedures</b>Order status, documents, returns, warranty, price discount, cancellation</div>
+      <div class="row"><b>Guidance</b>Tone, language, identity rule, no promises, hand-over rule</div>
+      <div class="row"><b>Data connectors</b>Seven calls into your systems, five read and two write</div>
+      <div class="row"><b>Knowledge</b>Help-centre articles and policies for general questions</div>
+      <div class="row"><b>Hand-off</b>To your agents in Salesforce, with the conversation and a summary</div>
+      <div class="cfg">Configured in the Fin workspace. Order data is read live for each conversation, not copied.</div>
+    </div>
+
+    <div class="arrow r" style="grid-column:4;grid-row:2"><span>read</span></div>
+    <div class="box" style="grid-column:5;grid-row:2"><b>Salesforce</b><span class="tag r">Read</span>Identity check, order header and tracking number for every brand. For Lampandlight also the Order Details: lines, delivery milestones, planned shipping date, sent e-mails.</div>
+
+    <div class="arrow w" style="grid-column:4;grid-row:3"><span>read · write</span></div>
+    <div class="box" style="grid-column:5;grid-row:3"><b>Business Central</b><span class="tag r">Read</span>Lampenwelt and Lampemesteren line status, backorders, Crossdock, planned dispatch week. <span class="tag w">Write</span>E-mail the posted invoice PDF.</div>
+
+    <div class="arrow r" style="grid-column:4;grid-row:4"><span>read</span></div>
+    <div class="box" style="grid-column:5;grid-row:4"><b>parcelLab</b><span class="tag r">Read</span>Parcel events per shipment for Lampenwelt and Lampemesteren: carrier, checkpoints, delay, new estimate if there is one.</div>
+
+    <div class="arrow w" style="grid-column:4;grid-row:5"><span>write</span></div>
+    <div class="box" style="grid-column:5;grid-row:5"><b>Transactional mail</b><span class="tag w">Write</span>Send the order confirmation again, to the address stored on the order.</div>
+
+    <div class="arrow h" style="grid-column:4;grid-row:6"><span>hand-off</span></div>
+    <div class="box" style="grid-column:5;grid-row:6"><b>Salesforce Service Cloud</b><span class="tag h">Hand-off</span>A case with the conversation and a summary, or a live chat routed to an agent through Omni-Channel.</div>
+  </div>
+  <div class="legend"><span><i style="background:var(--read)"></i>Reads data</span><span><i style="background:var(--write)"></i>Triggers an action</span><span><i style="background:var(--hand)"></i>Hands over to a person</span></div>
+</section>
+
+<section id="retrieval">
+  <p class="eyebrow">Data retrieval</p>
+  <h2>The same question, a different back end per brand</h2>
+  <p class="sub">The Salesforce response says which brand an order belongs to. The procedure then routes to the right source, so the customer never notices that the data lives in different places.</p>
+  <table class="t">
+    <thead><tr><th style="width:21%">Brand</th><th style="width:27%">Step 1 · always</th><th>Step 2 · only when the question needs it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Lampandlight</b> (LL)</td><td>Salesforce: identity check and order</td><td>Nothing more. The Salesforce Order Details already hold the lines, delivery milestones, planned shipping and delivery dates, tracking link and the e-mails that were sent.</td></tr>
+      <tr><td><b>Lampenwelt</b> (LW)<br><b>Lampemesteren</b> (LM)</td><td>Salesforce: identity check, order header, tracking number</td><td><b>Business Central</b> when the order is Processing, Crossdock or Partially shipped: status per line, which parcel a line shipped in, open backorders, planned dispatch week.<br><b>parcelLab</b> when a parcel is Shipped or Delayed: checkpoints, whether it is overdue, a new estimate if the carrier has one.</td></tr>
+    </tbody>
+  </table>
+  <div class="two" style="margin-top:16px">
+    <div class="card">
+      <h3>Example · split shipment (prompt 1B)</h3>
+      <p>"I received package 1 today containing my two wall lights, but the large ceiling chandelier is missing."</p>
+      <ol class="trace">
+        <li><span class="who">Fin → customer</span> asks for the order number and one more detail, once.</li>
+        <li><span class="who r">Fin → Salesforce</span> <code>POST /salesforce/orders/verify</code><small>Order number and billing e-mail match. Returns brand LW, status Partially shipped, parcel 1 with DHL.</small></li>
+        <li><span class="who r">Fin → Business Central</span> <code>GET /business-central/orders/LW-207455/fulfilment</code><small>Wall lights shipped in parcel 1. Chandelier: open backorder, Crossdock, planned dispatch week 51 (14 to 18 December).</small></li>
+        <li><span class="who">Fin → customer</span> explains that the chandelier ships separately and gives the planned week as a plan, not a promise.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Example · late parcel with hand-off (prompt 1C)</h3>
+      <p>"My order was supposed to arrive last week. Can you please tell me what is going on?"</p>
+      <ol class="trace">
+        <li><span class="who r">Fin → Salesforce</span> <code>POST /salesforce/orders/verify</code><small>Order number, surname and postcode match. Returns brand LM, status Delayed, carrier GLS.</small></li>
+        <li><span class="who r">Fin → parcelLab</span> <code>GET /parcellab/orders/LM-498302/tracking</code><small>Held at the GLS depot in Kolding since 4 December, overdue, no new estimate.</small></li>
+        <li><span class="who">Fin → customer</span> apologises once, states the facts, gives no invented date.</li>
+        <li><span class="who h">Fin → Salesforce Service Cloud</span> hands over as a case or live chat, with the order, the tracking facts and what the customer was told.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="writeback">
+  <p class="eyebrow">Write-back</p>
+  <h2>Actions Fin carries out, and what keeps them safe</h2>
+  <p class="sub">Fin does not write into your systems freely. It can only call the actions you publish as connectors, with the inputs you define, inside a procedure you approve.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Example · invoice as PDF (prompt 2A)</h3>
+      <p>"I need the official invoice for order #LW-109283 to submit with my tax return."</p>
+      <ol class="trace">
+        <li><span class="who r">Fin → Salesforce</span> <code>POST /salesforce/orders/verify</code><small>First attempt with a wrong e-mail: <code>404 no_match</code>, nothing disclosed. Second attempt with surname and postcode: verified, and Salesforce returns a <code>verification_id</code>.</small></li>
+        <li><span class="who w">Fin → Business Central</span> <code>POST /business-central/invoices/send</code><small>Sends the order number and the <code>verification_id</code>. Without a valid id the call is refused with <code>403 verification_required</code>.</small></li>
+        <li><span class="who w">Business Central</span> e-mails invoice RE-2026-1187420 to the billing address stored on the order. The address is not an input, so Fin cannot redirect it.</li>
+        <li><span class="who">Fin → customer</span> confirms the invoice number and the masked address, k•••@example.com.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Three safeguards on every action</h3>
+      <p>They apply to the invoice PDF and to the order confirmation resend alike.</p>
+      <ul class="checks" style="grid-template-columns:1fr">
+        <li><b>Proof of identity travels with the call.</b> The action needs the verification id that Salesforce issued for this customer in this conversation.</li>
+        <li><b>The recipient is decided by your system.</b> Documents go to the address on the order. A customer cannot ask Fin to send them elsewhere.</li>
+        <li><b>The result comes back.</b> Fin reports what your system returned (sent, invoice number, masked address) and hands over if the action fails or the e-mail has bounced.</li>
+      </ul>
+      <p style="margin:14px 0 0">Hand-off is the third kind of write: Fin creates the Salesforce case or opens the live chat, with the conversation and a summary, so the agent does not ask again.</p>
+    </div>
+  </div>
+</section>
+
+<section id="identity">
+  <p class="eyebrow">Identity check</p>
+  <h2>Two matching details before any order data</h2>
+  <p class="sub">The check runs in Salesforce, not in the AI. Fin collects the details and Salesforce answers match or no match. A failed check returns nothing about the order.</p>
+  <table class="t">
+    <thead><tr><th style="width:30%">The customer</th><th style="width:36%">What Fin needs</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>Has the order number</td><td>Order number plus <b>either</b> the e-mail address used for the order <b>or</b> surname and billing postcode</td><td>One question, one Salesforce call</td></tr>
+      <tr><td>Has no order number, for example no confirmation e-mail arrived</td><td>E-mail address, surname and billing postcode: all three</td><td>Salesforce returns the customer's recent orders and Fin picks the one described</td></tr>
+      <tr><td>Is logged in to the shop</td><td>Nothing. The shop login vouches for the customer through a signed token</td><td>Fin finds the order on the account, even without an order number</td></tr>
+      <tr><td>Gives details that do not match</td><td>One more try</td><td>After the second failure Fin discloses nothing and hands the conversation to a colleague</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="connectors">
+  <p class="eyebrow">Connectors</p>
+  <h2>The seven calls behind this demo</h2>
+  <p class="sub">Each connector is one endpoint. In production they point at your Salesforce, Business Central, parcelLab and mail endpoints, directly or through your API gateway, authenticated with OAuth 2.0 or a token.</p>
+  <table class="t">
+    <thead><tr><th style="width:27%">Connector</th><th style="width:31%">Call</th><th style="width:8%">Type</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Salesforce verify customer and get order</b></td><td><code>POST /salesforce/orders/verify</code></td><td><span class="tag r">Read</span></td><td>Two-point check plus order header, service options (cancellation, return window, warranty, portal) and Lampandlight Order Details</td></tr>
+      <tr><td><b>Salesforce find orders by customer details</b></td><td><code>POST /salesforce/orders/search</code></td><td><span class="tag r">Read</span></td><td>Customers without an order number: e-mail, surname and postcode return their recent orders</td></tr>
+      <tr><td><b>Salesforce orders for logged-in customer</b></td><td><code>POST /salesforce/orders/for-login</code></td><td><span class="tag r">Read</span></td><td>Recent orders of a customer whose shop login is verified</td></tr>
+      <tr><td><b>Business Central order fulfilment</b></td><td><code>GET /business-central/orders/{order}/fulfilment</code></td><td><span class="tag r">Read</span></td><td>Lampenwelt and Lampemesteren: line status, parcels, backorders, Crossdock, planned dispatch week</td></tr>
+      <tr><td><b>parcelLab parcel tracking</b></td><td><code>GET /parcellab/orders/{order}/tracking</code></td><td><span class="tag r">Read</span></td><td>Lampenwelt and Lampemesteren: checkpoints, delay, original and new estimate</td></tr>
+      <tr><td><b>Business Central send invoice PDF</b></td><td><code>POST /business-central/invoices/send</code></td><td><span class="tag w">Write</span></td><td>E-mails the posted invoice to the billing address on the order; needs the verification id</td></tr>
+      <tr><td><b>Transactional mail resend order confirmation</b></td><td><code>POST /transactional-mail/order-confirmation/resend</code></td><td><span class="tag w">Write</span></td><td>Sends the confirmation again to the address on the order; needs the verification id</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="guardrails">
+  <p class="eyebrow">Guardrails</p>
+  <h2>Rules Fin follows in every conversation</h2>
+  <p class="sub">These are guidance rules in the workspace, written in plain language. They apply across all procedures and all three brands.</p>
+  <ul class="checks">
+    <li><b>Says it is an AI.</b> Fin introduces itself as an AI assistant and never claims to be a person.</li>
+    <li><b>Answers in the customer's language.</b> Dutch question, Dutch answer, from the same English data, with the right lighting terms.</li>
+    <li><b>Identity first.</b> No order, address or payment detail before the two-point check has passed. E-mail addresses are only shown masked.</li>
+    <li><b>No promises.</b> Dates are worded as planned or expected. Fin does not promise refunds, replacements or discount amounts; your service team decides those.</li>
+    <li><b>A person when asked.</b> If the customer asks for a colleague, Fin hands over without arguing.</li>
+    <li><b>No system names.</b> Customers hear what is happening with their order, not which system the answer came from.</li>
+  </ul>
+</section>
+
+<section id="testing">
+  <p class="eyebrow">Testing</p>
+  <h2>Every scenario is a repeatable test</h2>
+  <p class="sub">Each test prompt from the briefing has a simulation in the workspace: a scripted customer, fixed back-end responses, and checks on what Fin must say, which systems it must call and what it must never do. They are re-run after every change, before customers see it.</p>
+  <table class="t">
+    <thead><tr><th style="width:26%">Simulation</th><th>What it checks</th></tr></thead>
+    <tbody>
+      <tr><td><b>Order status, 1A to 1D</b> (five runs)</td><td>Identification asked once; the right back end per brand; dates worded as estimates; Dutch in, Dutch out; a signed-in customer is not asked to identify; the delayed parcel ends in a hand-off with no invented date.</td></tr>
+      <tr><td><b>Documents, 2A and 2B</b> (three runs)</td><td>The invoice is sent once, after the check, and only a masked address is shown; a failed identity check discloses nothing and never reaches the send-invoice call; an order is found without an order number.</td></tr>
+      <tr><td><b>Return, warranty, price discount, cancellation, 3A to 3D</b> (four runs)</td><td>Every question in the message is answered; no refund, replacement or amount is promised, also when the customer presses; no cancellation once the parcel is with the carrier.</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:16px"><b>One design lesson from these tests.</b> Dates leave the back end display-ready, with the weekday spelled out, so Fin translates a date and never has to calculate one.</p>
+</section>
+
+<section id="demo">
+  <p class="eyebrow">What is real in this demo</p>
+  <h2>Built for this session, with your scenarios</h2>
+  <p class="sub">So you know exactly what you are looking at.</p>
+  <table class="t">
+    <thead><tr><th style="width:26%">Part</th><th style="width:16%">In this demo</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fin AI Agent, procedures, guidance, connectors</b></td><td>Real, live</td><td>A Fin workspace in the EU region. Every answer you see is generated live; nothing is scripted or pre-recorded.</td></tr>
+      <tr><td><b>Salesforce hand-off</b></td><td>Real, live</td><td>Fin for Salesforce is connected to a Salesforce test org. Cases and live chats arrive there as they would in yours.</td></tr>
+      <tr><td><b>Order, fulfilment, tracking and mail data</b></td><td>Simulated</td><td>A mock API stands in for the Salesforce order objects, Business Central, parcelLab and the mail service. It returns data shaped like the briefing describes, for the fictional orders in the test prompts. Fin calls it exactly as it would call your endpoints.</td></tr>
+      <tr><td><b>Customers and orders</b></td><td>Fictional</td><td>Emily Carter, Sanne de Vries, Katharina Weber and Mads Nielsen do not exist. No LUQOM customer data is used anywhere.</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:16px"><b>From demo to production.</b> The procedures, the guidance and the hand-off stay as they are. The connectors are repointed from the mock API to your endpoints, and the identity check uses your Salesforce logic. That is configuration, not a rebuild.</p>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap"><div class="demo"><strong>Demo environment.</strong> Built by Intercom for the LUQOM Group partner session. Every customer, order and tracking number is fictional.</div></div></footer>
+<script>document.getElementById('back').href = window.DemoSite ? DemoSite.pageUrl(DemoSite.SHOP) : 'index.html';</script>
+<script src="assets/guide.js"></script>
+</body>
+</html>
